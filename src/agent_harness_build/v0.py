@@ -10,19 +10,20 @@ client = OpenAI(
 )
 MODEL = "openai/gpt-oss-120b"
 
-messages = [{"role": "system", "content": "You are a helpful personal assistant."}]
-
 
 def chat(user_message: str) -> str:
-    messages.append({"role": "user", "content": user_message})
-    response = client.chat.completions.create(model=MODEL, messages=messages)
-    reply = response.choices[0].message.content or ""
-    messages.append({"role": "assistant", "content": reply})
-    return reply
+    response = client.chat.completions.create(
+        model=MODEL,
+        messages=[
+            {"role": "system", "content": "You are a helpful personal assistant."},
+            {"role": "user", "content": user_message},
+        ],
+    )
+    return response.choices[0].message.content or ""
 
 
 if __name__ == "__main__":
-    print(f"assistant ({MODEL}) - ctrl+c to quit")
+    print(f"v0 assistant ({MODEL}) - ctrl+c to quit")
     try:
         while True:
             question = input("\nyou: ")

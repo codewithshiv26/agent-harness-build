@@ -9,3 +9,4 @@ wheels/
 # Virtual environments
 .venv
 .env
+src/agent_harness_build/memory.md
